@@ -17,27 +17,37 @@ bare install stays torch-free and OpenCV-free.
 Not on PyPI yet — install the wheel from GitHub Releases:
 
 ```bash
-pip install https://github.com/olchikiai/ahla/releases/download/v0.1.0/olchiki_ocr-0.1.0-py3-none-any.whl
+pip install https://github.com/olchikiai/ahla/releases/download/v0.2.0/olchiki_ocr-0.2.0-py3-none-any.whl
 ```
 
 Or from source:
 
 ```bash
-pip install git+https://github.com/olchikiai/ahla.git@v0.1.0
+pip install git+https://github.com/olchikiai/ahla.git@v0.2.0
 ```
 
 ### Extras
 
-| Extra            | For                                                        |
-|------------------|------------------------------------------------------------|
-| `[segmentation]` | Read whole documents — page segmentation (`opencv-python`) |
-| `[gpu]`          | GPU inference (`onnxruntime-gpu`)                          |
-| `[cv]`           | Deskew / threshold / denoise (`opencv-python`)             |
-| `[train]`        | Fine-tuning (`torch`, `lmdb`, `fonttools`)                 |
-| `[export]`       | `.pth` → ONNX → INT8 export (`torch`, `onnx`)              |
+| Extra            | For                                                                  |
+|------------------|----------------------------------------------------------------------|
+| `[segmentation]` | Whole documents: segmentation, deskew, denoise (`opencv-python`)     |
+| `[gpu]`          | GPU inference (`onnxruntime-gpu`)                                    |
+| `[train]`        | Fine-tuning (`torch`, `lmdb`, `fonttools`)                           |
+| `[export]`       | `.pth` → ONNX → INT8 export (`torch`, `onnx`)                        |
+
+`[cv]` installs the same package as `[segmentation]` and is kept as an alias
+for existing installs.
+
+Because the package is not on PyPI, add the extra to the release URL:
 
 ```bash
-pip install "olchiki-ocr[segmentation]"
+pip install "olchiki-ocr[segmentation] @ https://github.com/olchikiai/ahla/releases/download/v0.2.0/olchiki_ocr-0.2.0-py3-none-any.whl"
+```
+
+Or from source:
+
+```bash
+pip install "olchiki-ocr[segmentation] @ git+https://github.com/olchikiai/ahla.git@v0.2.0"
 ```
 
 ## Usage
