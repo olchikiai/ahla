@@ -21,7 +21,7 @@
       },
       "repositoryUrl": {
         "url": "https://github.com/olchikiai/ahla",
-        "WellKnown": "https://github.com/olchikiai/ahla/blob/main/.well-known/funding-manifest-urls"
+        "wellKnown": "https://github.com/olchikiai/ahla/blob/main/.well-known/funding-manifest-urls"
       },
       "licenses": ["spdx:MIT", "spdx:Apache-2.0"],
       "tags": [
