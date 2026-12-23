@@ -1,0 +1,67 @@
+{
+  "$schema": "https://fundingjson.org/schema/v1.1.1.json",
+  "version": "v1.1.1",
+  "entity": {
+    "type": "individual",
+    "role": "owner",
+    "name": "olchikiai",
+    "email": "sundipoffice@gmail.com",
+    "description": "Ol Chiki AI is an open-source research initiative building AI models for the Santali language and Ol Chiki script, from character recognition to speech, translation, and linguistic analysis.",
+    "webpageUrl": {
+      "url": "https://olchikiai.github.io/"
+    }
+  },
+  "projects": [
+    {
+      "guid": "olchiki-ocr",
+      "name": "Ahla",
+      "description": "Ol Chiki (Santali) text recognition. It reads a whole scanned document — segment a page into its words/lines and recognize them in reading order — or a single pre-cropped word/line image.",
+      "webpageUrl": {
+        "url": "https://olchikiai.github.io/"
+      },
+      "repositoryUrl": {
+        "url": "https://github.com/olchikiai/ahla"
+      },
+      "licenses": ["spdx:MIT", "spdx:Apache-2.0"],
+      "tags": [
+        "ocr",
+        "ol-chiki",
+        "santali",
+        "onnx",
+        "text-recognition",
+        "machine-learning",
+        "computer-vision",
+        "language-technology",
+        "python",
+        "developer-tools"
+      ]
+    }
+  ],
+  "funding": {
+    "channels": [
+      {
+        "guid": "wise-transfer",
+        "type": "bank",
+        "address": "contact sundipoffice@gmail.com for funding",
+        "description": "for institutional grants"
+      },
+      {
+        "guid": "github-sponsors",
+        "type": "payment-provider",
+        "address": "pending"
+      }
+    ],
+    "plans": [
+      {
+        "guid": "gpu-training-fund",
+        "status": "active",
+        "name": "GPU training fund and dataset building",
+        "description": "Covers GPU compute for training Ol Chiki and Santali models, and building open datasets for OCR, speech, and translation.",
+        "amount": 0,
+        "currency": "USD",
+        "frequency": "one-time",
+        "channels": ["wise-transfer"]
+      }
+    ]
+  }
+}
