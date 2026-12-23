@@ -1,7 +1,7 @@
 # olchiki-ocr
 
-Ol Chiki (Santali) text recognition. It reads a whole scanned document — segment
-a page into its words/lines and recognize them in reading order — or a single
+Ol Chiki (Santali) text recognition. It reads a whole scanned document (segment
+a page into its words/lines and recognize them in reading order ) or a single
 pre-cropped word/line image, using a DTRB `None-VGG-BiLSTM-CTC` model run through
 ONNX Runtime. The core install is torch-free — just ONNX Runtime, numpy, and
 Pillow.
