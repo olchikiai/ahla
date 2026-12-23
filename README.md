@@ -17,13 +17,13 @@ bare install stays torch-free and OpenCV-free.
 Not on PyPI yet — install the wheel from GitHub Releases:
 
 ```bash
-pip install https://github.com/olchikiai/ahla/releases/download/v0.2.0/olchiki_ocr-0.2.0-py3-none-any.whl
+pip install https://github.com/olchikiai/ahla/releases/download/v0.3.0/olchiki_ocr-0.3.0-py3-none-any.whl
 ```
 
 Or from source:
 
 ```bash
-pip install git+https://github.com/olchikiai/ahla.git@v0.2.0
+pip install git+https://github.com/olchikiai/ahla.git@v0.3.0
 ```
 
 ### Extras
@@ -41,13 +41,13 @@ for existing installs.
 Because the package is not on PyPI, add the extra to the release URL:
 
 ```bash
-pip install "olchiki-ocr[segmentation] @ https://github.com/olchikiai/ahla/releases/download/v0.2.0/olchiki_ocr-0.2.0-py3-none-any.whl"
+pip install "olchiki-ocr[segmentation] @ https://github.com/olchikiai/ahla/releases/download/v0.3.0/olchiki_ocr-0.3.0-py3-none-any.whl"
 ```
 
 Or from source:
 
 ```bash
-pip install "olchiki-ocr[segmentation] @ git+https://github.com/olchikiai/ahla.git@v0.2.0"
+pip install "olchiki-ocr[segmentation] @ git+https://github.com/olchikiai/ahla.git@v0.3.0"
 ```
 
 ## Usage
