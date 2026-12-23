@@ -20,7 +20,8 @@
         "url": "https://olchikiai.github.io/"
       },
       "repositoryUrl": {
-        "url": "https://github.com/olchikiai/ahla"
+        "url": "https://github.com/olchikiai/ahla",
+        "WellKnown": "https://github.com/olchikiai/ahla/blob/main/.well-known/funding-manifest-urls"
       },
       "licenses": ["spdx:MIT", "spdx:Apache-2.0"],
       "tags": [
