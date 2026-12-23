@@ -265,7 +265,7 @@ def _run_segment(args: argparse.Namespace, out) -> None:
 def _run_recognize_page(args: argparse.Namespace, out) -> None:
     """Segment then recognize a page, printing one region per line in reading order.
 
-    Builds a ``Page_Recognizer`` from the parsed model/segmentation options,
+    Builds a ``PageRecognizer`` from the parsed model/segmentation options,
     recognizes ``args.page``, and prints each region's text on its own line in
     reading order. With ``--confidence`` each line is ``text\\tconfidence``
     (tab-separated). Text is written as UTF-8. Engine/segmentation imports are
@@ -273,9 +273,9 @@ def _run_recognize_page(args: argparse.Namespace, out) -> None:
     9.4). Typed errors propagate to :func:`main`.
     """
     # Imported lazily to keep `import olchiki_ocr.cli` engine-free and cv2-free.
-    from .page_recognizer import Page_Recognizer
+    from .page_recognizer import PageRecognizer
 
-    recognizer = Page_Recognizer.from_pretrained(
+    recognizer = PageRecognizer.from_pretrained(
         args.model,
         granularity=args.granularity,
         deskew=args.deskew,

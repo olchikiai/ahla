@@ -7,7 +7,7 @@ ONNX Runtime. The core install is torch-free — just ONNX Runtime, numpy, and
 Pillow.
 
 Two entry points: `ModelRecognizer` recognizes a pre-cropped word/line image,
-and `Page_Recognizer` reads a full document — it segments the page into ordered
+and `PageRecognizer` reads a full document — it segments the page into ordered
 regions and recognizes each one. Document segmentation is a classical-CV step
 that needs OpenCV, so it lives behind the optional `[segmentation]` extra; the
 bare install stays torch-free and OpenCV-free.
@@ -58,9 +58,9 @@ Give it a full scanned page and it segments the page into regions and recognizes
 each one, in reading order (needs the `[segmentation]` extra):
 
 ```python
-from olchiki_ocr import Page_Recognizer
+from olchiki_ocr import PageRecognizer
 
-recognizer = Page_Recognizer.from_pretrained()
+recognizer = PageRecognizer.from_pretrained()
 result = recognizer.recognize_page("document.png")
 
 for region in result.regions:

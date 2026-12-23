@@ -29,7 +29,7 @@ class Granularity(str, Enum):
 
 
 class CoordinateSpace(str, Enum):
-    """The pixel space in which a Segmentation_Result's boxes are reported."""
+    """The pixel space in which a SegmentationResult's boxes are reported."""
 
     ORIGINAL = "original"  # boxes in the input page's pixel space
     DESKEWED = "deskewed"  # boxes in the rotated (leveled) page's pixel space
@@ -338,7 +338,7 @@ class PageSegmenter:
         height)`` in the pixel space of ``binary``. The boxes are **not yet
         ordered into reading order and carry no index** -- reading-order
         assignment is :meth:`_order_reading` (task 3.7) and the final
-        ``Region``/``Segmentation_Result`` assembly with contiguous indices is
+        ``Region``/``SegmentationResult`` assembly with contiguous indices is
         :meth:`segment` (task 3.8). Every returned box satisfies ``width > 0``,
         ``height > 0`` and lies fully within ``binary`` so downstream slicing
         ``binary[y:y+height, x:x+width]`` is always valid. Boxes whose area
@@ -613,7 +613,7 @@ class PageSegmenter:
         # left-to-right, lines top-to-bottom, then left-to-right within a line.
         return sorted(boxes, key=lambda b: (_column_index(b), b[1], b[0]))
 
-    def segment(self, page_image: str) -> "Segmentation_Result":
+    def segment(self, page_image: str) -> "SegmentationResult":
         """Segment ``page_image`` into ordered word/line crops end-to-end.
 
         Wires the full classical-CV pipeline in order:
@@ -621,7 +621,7 @@ class PageSegmenter:
         any CV work) -> :meth:`_deskew` -> :meth:`_denoise` -> :meth:`_binarize`
         -> :meth:`_detect_regions` -> :meth:`_detect_columns` ->
         :meth:`_order_reading`, then builds the immutable
-        :class:`Segmentation_Result`.
+        :class:`SegmentationResult`.
 
         The ``working`` page -- the grayscale array after deskew and denoise --
         is both the array whose coordinate space is reported *and* the array
@@ -631,7 +631,7 @@ class PageSegmenter:
         view; crops are never taken from the binary image.
 
         :param page_image: Filesystem path to a full-page image.
-        :returns: A :class:`Segmentation_Result` whose ``regions`` are in
+        :returns: A :class:`SegmentationResult` whose ``regions`` are in
             Reading_Order with contiguous zero-based indices (Req 5.1, 5.4,
             6.3), whose ``page_width`` / ``page_height`` are the working page's
             dimensions in the reported coordinate space (Req 5.5), and whose
@@ -643,7 +643,7 @@ class PageSegmenter:
         """
         # Local import keeps the top-level import surface numpy + stdlib only
         # (Req 12.1): the data models live in the cv2-free regions module.
-        from .regions import Region, Segmentation_Result
+        from .regions import Region, SegmentationResult
 
         # 1. Load + grayscale (raises ImageError on missing/undecodable input).
         page = self._load_page(page_image)
@@ -682,7 +682,7 @@ class PageSegmenter:
                 )
             )
 
-        return Segmentation_Result(
+        return SegmentationResult(
             regions=tuple(regions),
             page_width=int(working.shape[1]),
             page_height=int(working.shape[0]),

@@ -1,10 +1,10 @@
 """End-to-end page-to-text orchestration for the ``olchiki_ocr`` document segmenter.
 
-This module hosts :class:`Page_Recognizer`, the orchestrator that runs the
+This module hosts :class:`PageRecognizer`, the orchestrator that runs the
 :class:`~olchiki_ocr.segmentation.PageSegmenter` and then feeds each detected
 region crop to the existing ``ModelRecognizer`` through its published
 path-based interface, plus the immutable output data models
-:class:`RecognizedRegion` and :class:`Page_Result`.
+:class:`RecognizedRegion` and :class:`PageResult`.
 
 Only ``dataclasses`` and stdlib are imported at module top (no cv2, no torch,
 no onnxruntime) -- consistent with the package's torch-free lazy-import
@@ -22,7 +22,7 @@ if TYPE_CHECKING:  # typing-only; no runtime import so the module stays engine-f
     from .recognizer import ModelRecognizer
     from .segmentation import PageSegmenter
 
-__all__ = ["Page_Recognizer", "Page_Result", "RecognizedRegion"]
+__all__ = ["PageRecognizer", "PageResult", "RecognizedRegion"]
 
 
 @dataclass(frozen=True)
@@ -53,7 +53,7 @@ class RecognizedRegion:
 
 
 @dataclass(frozen=True)
-class Page_Result:
+class PageResult:
     """The ordered, structured result of recognizing one page.
 
     Carries the :class:`RecognizedRegion` sequence (in reading order) and the
@@ -76,7 +76,7 @@ class Page_Result:
         return iter(self.regions)
 
 
-class Page_Recognizer:
+class PageRecognizer:
     """End-to-end page-to-text orchestrator: segment a page, then recognize it.
 
     Wraps a :class:`~olchiki_ocr.segmentation.PageSegmenter` (which turns a full
@@ -127,7 +127,7 @@ class Page_Recognizer:
         cache_dir: str | None = None,
         device: str | None = None,
         decoder: str = "greedy",
-    ) -> "Page_Recognizer":
+    ) -> "PageRecognizer":
         """Build a ready-to-use orchestrator with one-line setup.
 
         Constructs a ``ModelRecognizer`` via its existing
@@ -153,7 +153,7 @@ class Page_Recognizer:
         :param device: Recognizer device (``None``/``"cpu"`` for CPU,
             ``"gpu"``/``"cuda"`` for GPU).
         :param decoder: Recognizer default decoder (``"greedy"`` or ``"beam"``).
-        :returns: A configured :class:`Page_Recognizer`.
+        :returns: A configured :class:`PageRecognizer`.
         :raises ConfigError: For an invalid ``granularity``/``min_region_area``
             (from the segmenter) or an unknown ``decoder`` (from the recognizer).
         """
@@ -186,11 +186,11 @@ class Page_Recognizer:
         confidence: bool = False,
         decoder: str | None = None,
         beam_width: int = 10,
-    ) -> "Page_Result":
+    ) -> "PageResult":
         """Segment a full page image, then recognize each region in reading order.
 
         Runs the segmenter on ``page_image`` to obtain an ordered
-        ``Segmentation_Result``, then for each region (in reading order)
+        ``SegmentationResult``, then for each region (in reading order)
         materializes the region crop to a temporary PNG file, recognizes it via
         the recognizer's published path-based ``predict`` interface, and
         assembles a :class:`RecognizedRegion` preserving the source region's
@@ -200,8 +200,8 @@ class Page_Recognizer:
         The recognizer's ``predict`` signature is used unchanged: it consumes a
         filesystem path, returning a ``str`` when ``confidence=False`` and a
         ``Prediction`` (with ``.text`` and ``.confidence``) when
-        ``confidence=True`` (Req 7.6). An empty ``Segmentation_Result`` yields a
-        :class:`Page_Result` with empty ``regions`` and makes no ``predict``
+        ``confidence=True`` (Req 7.6). An empty ``SegmentationResult`` yields a
+        :class:`PageResult` with empty ``regions`` and makes no ``predict``
         calls (Req 7.5).
 
         Pillow, ``tempfile`` and ``os`` are imported lazily here so the module
@@ -214,7 +214,7 @@ class Page_Recognizer:
             recognizer (``None`` uses the recognizer default).
         :param beam_width: Beam width forwarded to the recognizer when the beam
             decoder is used.
-        :returns: A :class:`Page_Result` with one :class:`RecognizedRegion` per
+        :returns: A :class:`PageResult` with one :class:`RecognizedRegion` per
             detected region, in reading order (Req 7.1, 7.2, 7.3).
         :raises ImageError: If the page image cannot be read/decoded (from the
             segmenter).
@@ -278,7 +278,7 @@ class Page_Recognizer:
                 )
             )
 
-        return Page_Result(
+        return PageResult(
             regions=tuple(recognized),
             page_width=result.page_width,
             page_height=result.page_height,

@@ -3,7 +3,7 @@
 These are the immutable output contract for :class:`PageSegmenter`: an ordered
 sequence of :class:`Region` objects (each carrying an integer bounding box, a
 grayscale crop, and a zero-based contiguous index) wrapped in a
-:class:`Segmentation_Result` with page dimensions and the coordinate space the
+:class:`SegmentationResult` with page dimensions and the coordinate space the
 boxes live in.
 
 The module is intentionally dependency-light -- only numpy, ``dataclasses``,
@@ -19,7 +19,7 @@ from typing import Iterator
 
 import numpy as np
 
-__all__ = ["Region", "Segmentation_Result"]
+__all__ = ["Region", "SegmentationResult"]
 
 
 @dataclass(frozen=True)
@@ -52,7 +52,7 @@ class Region:
 
 
 @dataclass(frozen=True)
-class Segmentation_Result:
+class SegmentationResult:
     """The ordered, structured result of segmenting one page.
 
     Carries the :class:`Region` sequence (in reading order), the page

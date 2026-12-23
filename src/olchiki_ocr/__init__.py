@@ -6,8 +6,8 @@ Pillow; the engine loads only on first use. The typed errors are pure stdlib
 and imported eagerly so they can be used in ``except`` clauses without the
 engine.
 
-The document-segmenter surface (``PageSegmenter``, ``Segmentation_Result``,
-``Region``, ``Page_Recognizer``, ``Page_Result``, ``RecognizedRegion``,
+The document-segmenter surface (``PageSegmenter``, ``SegmentationResult``,
+``Region``, ``PageRecognizer``, ``PageResult``, ``RecognizedRegion``,
 ``Granularity``, ``CoordinateSpace``) is exported lazily the same way so a bare
 ``import olchiki_ocr`` also stays free of OpenCV: the segmentation modules load
 only on first attribute access, and cv2 itself loads only when a segmentation
@@ -37,10 +37,10 @@ __all__ = [
     "Prediction",
     # Lazily-resolved document-segmenter surface (PEP 562 __getattr__).
     "PageSegmenter",
-    "Segmentation_Result",
+    "SegmentationResult",
     "Region",
-    "Page_Recognizer",
-    "Page_Result",
+    "PageRecognizer",
+    "PageResult",
     "RecognizedRegion",
     "Granularity",
     "CoordinateSpace",
@@ -65,7 +65,7 @@ __all__ = [
 # load onnxruntime (recognizer.py -> session.py imports it) or OpenCV. The
 # segmentation submodules are themselves cv2-free at import time (cv2 loads only
 # via their lazy ``_require_cv2()`` when a segmentation operation runs), so even
-# accessing ``PageSegmenter``/``Page_Recognizer`` does not import cv2 (Req 8.2,
+# accessing ``PageSegmenter``/``PageRecognizer`` does not import cv2 (Req 8.2,
 # 8.4, 12.2, 12.3).
 _LAZY_EXPORTS: dict[str, str] = {
     # Recognition surface -> recognizer.py (imports onnxruntime on load).
@@ -76,11 +76,11 @@ _LAZY_EXPORTS: dict[str, str] = {
     "Granularity": "segmentation",
     "CoordinateSpace": "segmentation",
     # Segmentation data models -> regions.py (numpy + stdlib only).
-    "Segmentation_Result": "regions",
+    "SegmentationResult": "regions",
     "Region": "regions",
     # End-to-end orchestrator + models -> page_recognizer.py (engine-free at import).
-    "Page_Recognizer": "page_recognizer",
-    "Page_Result": "page_recognizer",
+    "PageRecognizer": "page_recognizer",
+    "PageResult": "page_recognizer",
     "RecognizedRegion": "page_recognizer",
 }
 
